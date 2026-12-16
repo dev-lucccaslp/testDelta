@@ -1,7 +1,7 @@
 # API: 
 
 Requisitos do Servidor:
-É necessário `PHP versão 7.4` ou superior, com as seguintes extensões instaladas:
+É necessário `PHP 8.2` ou superior, com as seguintes extensões instaladas:
 -intl;
 -mbstring;
 Além disso, certifique-se de que as seguintes extensões estão habilitadas no seu PHP:
@@ -15,6 +15,7 @@ Banco de Dados:\
 Configuração:\
 -Copie o arquivo `env` para `.env` e adapte para sua aplicação, especificamente o baseURL
 e quaisquer configurações de banco de dados.\
+-Defina `JWT_SECRET` no ambiente do servidor (ou no `.env` local) com um segredo novo e aleatório de pelo menos 32 bytes. Gere-o localmente com `php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'` e não salve o resultado no Git. Se usou a chave antiga, a troca invalida os tokens existentes.\
 -Recomenda-se que crie um banco com nome de `TestDelta` ou altere para um nome que você deseja usar.\
 
 Executando o Projeto:\
@@ -24,13 +25,9 @@ Executando o Projeto:\
 
 # FRONT-END:
 
-Versão do Node Utilizada:
--v21.6.1
-
-Versão do npm:
--10.2.4
+Node.js 20.19+ (na linha 20) ou 22.12+.
 
 Iniciando o Projeto:
-Para iniciar o projeto, execute o comando `npm i`.
+Para iniciar o projeto, execute o comando `npm ci`.
 
 Após concluir a instalação, execute o comando `npm run dev`.

@@ -10,10 +10,10 @@
         "slack": "https://codeigniterchat.slack.com"
     },
     "require": {
-        "php": "^7.4 || ^8.0",
+        "php": "^8.2",
         "agungsugiarto/codeigniter4-cors": "^3.0",
-        "codeigniter4/framework": "^4.0",
-        "firebase/php-jwt": "^6.10"
+        "codeigniter4/framework": "^4.7.7",
+        "firebase/php-jwt": "^7.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9",
@@ -33,7 +33,10 @@
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
-        "sort-packages": true
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        }
     },
     "scripts": {
         "test": "phpunit"
