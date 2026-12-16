@@ -35,6 +35,10 @@ class LoginController extends ResourceController
         }
  
         $key = getenv('JWT_SECRET');
+        if ($key === false || strlen($key) < 32) {
+            log_message('error', 'JWT signing secret is missing or shorter than 32 bytes.');
+            return $this->respond(['error' => 'Authentication is unavailable.'], 503);
+        }
         $iat = time(); // current timestamp value
         $exp = $iat + 86400;
  

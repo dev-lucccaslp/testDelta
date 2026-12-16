@@ -29,18 +29,18 @@ class AuthFilter implements FilterInterface
     public function before(RequestInterface $request, $arguments = null)
     {
         $key = getenv('JWT_SECRET');
-        $header = $request->getHeader("Authorization");
+        $header = $request->getHeaderLine("Authorization");
         $token = null;
   
         // extract the token from the header
         if(!empty($header)) {
-            if (preg_match('/Bearer\s(\S+)/', $header, $matches)) {
+            if (preg_match('/^Bearer\s+(\S+)$/i', $header, $matches)) {
                 $token = $matches[1];
             }
         }
   
         // check if token is null or empty
-        if(is_null($token) || empty($token)) {
+        if ($key === false || strlen($key) < 32 || $token === null) {
             $response = service('response');
             $response->setBody('Access denied');
             $response->setStatusCode(401);
@@ -48,9 +48,8 @@ class AuthFilter implements FilterInterface
         }
   
         try {
-            // $decoded = JWT::decode($token, $key, array("HS256"));
-            $decoded = JWT::decode($token, new Key($key, 'HS256'));
-        } catch (Exception $ex) {
+            JWT::decode($token, new Key($key, 'HS256'));
+        } catch (\UnexpectedValueException | \DomainException $ex) {
             $response = service('response');
             $response->setBody('Access denied');
             $response->setStatusCode(401);
